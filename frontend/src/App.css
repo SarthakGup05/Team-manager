@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* Heading styles with Montserrat */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Paragraph styles */
+p {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d1d5db; /* gray-300 */
+}
+
+/* Button styles with orange theme */
+button {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+}
+
+/* Link styles */
+a {
+  font-family: "Montserrat", sans-serif;
+  color: #f97316; /* orange-500 */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ea580c; /* orange-600 */
+  text-decoration: underline;
+}
+
+/* Custom utility classes for different Montserrat weights */
+.font-thin {
+  font-weight: 100;
+}
+
+.font-extralight {
+  font-weight: 200;
+}
+
+.font-light {
+  font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extrabold {
+  font-weight: 800;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+/* Orange theme colors for consistency */
+.text-orange-primary {
+  color: #f97316; /* orange-500 */
+}
+
+.text-orange-secondary {
+  color: #ea580c; /* orange-600 */
+}
+
+.bg-orange-primary {
+  background-color: #f97316; /* orange-500 */
+}
+
+.bg-orange-secondary {
+  background-color: #ea580c; /* orange-600 */
+}
+
+/* Custom GSAP animation classes */
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #f97316;
+  color: #000000;
+}
+
+::-moz-selection {
+  background-color: #f97316;
+  color: #000000;
+}

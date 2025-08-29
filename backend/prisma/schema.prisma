@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")  // ✅ Fixed: removed escaping
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  email        String        @unique
+  password     String
+  name         String
+  cohortId     Int
+  profile      Json?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  
+  // Relations
+  groups       GroupMember[]
+  applications Application[]
+  activityLogs ActivityLog[]
+  notices      Notice[]      @relation("NoticeAuthor")
+  adminGroups  Group[]       @relation("GroupAdmin")
+
+  @@map("users")
+}
+
+model Group {
+  id          Int           @id @default(autoincrement())
+  name        String
+  description String
+  adminId     Int
+  maxMembers  Int           @default(4)
+  status      GroupStatus   @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  
+  // Relations
+  admin       User          @relation("GroupAdmin", fields: [adminId], references: [id])
+  members     GroupMember[]
+  applications Application[]
+  notices     Notice[]
+  activityLogs ActivityLog[]
+
+  @@map("groups")
+}
+
+model GroupMember {
+  userId    Int
+  groupId   Int
+  joinedAt  DateTime    @default(now())
+  role      MemberRole  @default(MEMBER)
+  
+  // Relations
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group     Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([userId, groupId])
+  @@map("group_members")  // ✅ Fixed: removed escaping
+}
+
+model Application {
+  id          Int               @id @default(autoincrement())
+  userId      Int
+  groupId     Int
+  message     String
+  status      ApplicationStatus @default(PENDING)
+  appliedAt   DateTime          @default(now())
+  expiresAt   DateTime
+  reviewedAt  DateTime?
+  reviewedBy  Int?
+  
+  // Relations
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group       Group             @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+  @@map("applications")
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  groupId   Int
+  authorId  Int
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Relations
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  author    User     @relation("NoticeAuthor", fields: [authorId], references: [id])
+
+  @@map("notices")
+}
+
+model ActivityLog {
+  id          Int          @id @default(autoincrement())
+  userId      Int
+  groupId     Int?
+  actionType  ActivityType
+  description String
+  metadata    Json?
+  timestamp   DateTime     @default(now())
+  
+  // Relations
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group       Group?       @relation(fields: [groupId], references: [id], onDelete: SetNull)
+
+  @@map("activity_logs")  // ✅ Fixed: removed escaping
+}
+
+// Enums - ✅ Fixed: removed escaping from all enum values
+enum GroupStatus {
+  ACTIVE
+  INACTIVE
+  DELETED
+}
+
+enum MemberRole {
+  ADMIN
+  MEMBER
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum ActivityType {
+  GROUP_CREATED
+  GROUP_DELETED
+  APPLICATION_SUBMITTED
+  APPLICATION_WITHDRAWN
+  APPLICATION_ACCEPTED
+  APPLICATION_REJECTED
+  MEMBER_JOINED
+  MEMBER_LEFT
+  MEMBER_REMOVED
+  NOTICE_POSTED
+  ADMIN_TRANSFERRED
+}
